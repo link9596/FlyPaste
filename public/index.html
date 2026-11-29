@@ -1309,10 +1309,22 @@ function fmtSize(n) {
 function fmtTime(ts) {
   const d = (Date.now() - ts) / 1000;
   if (d < 60) return '刚刚';
-  if (d < 3600) return Math.floor(d/60) + ' 分钟前';
-  if (d < 86400) return Math.floor(d/3600) + ' 小时前';
-  if (d < 86400 * 7) return Math.floor(d/86400) + ' 天前';
-  return new Date(ts).toLocaleDateString('zh-CN', { month:'numeric', day:'numeric' });
+  if (d < 3600) return Math.floor(d / 60) + ' 分钟前';
+  if (d < 86400) return Math.floor(d / 3600) + ' 小时前';
+  if (d < 86400 * 7) return Math.floor(d / 86400) + ' 天前';
+
+  const date = new Date(ts);
+  const now = new Date();
+  const y = date.getFullYear();
+  const m = date.getMonth() + 1;
+  const day = date.getDate();
+  const currY = now.getFullYear();
+
+  if (y === currY) {
+    return `${m}月${day}日`;
+  } else {
+    return `${y}年${m}月${day}日`;
+  }
 }
 function fmtClock(ts) {
   const d = new Date(ts);
@@ -2534,7 +2546,7 @@ document.addEventListener('paste', (e) => {
   });
   addPendingFiles(named);
 });
-  
+
 function renderAttachPreview() {
   if (!pendingFiles.length) {
     attachPreview.hidden = true;
